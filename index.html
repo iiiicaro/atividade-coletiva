@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cadastro - Atividade Coletiva</title>
+  <style>
+    :root{--accent:#2b6cb0;--muted:#6b7280;--bg:#f7fafc}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#111;margin:0;padding:24px}
+    .card{max-width:980px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,.08);padding:20px}
+    h1{font-size:20px;margin:0 0 8px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{display:block;font-size:13px;color:#111;margin-bottom:6px}
+    input[type=text],input[type=date],input[type=number],select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ee;font-size:14px}
+    .full{grid-column:1/-1}
+    .row{display:flex;gap:8px}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:0;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid #dbeafe}
+    .small{padding:8px 10px;font-size:13px}
+    .section{margin:16px 0;border-top:1px dashed #e6e9ee;padding-top:12px}
+    .hint{font-size:13px;color:var(--muted)}
+    .checkbox-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{padding:8px;border-bottom:1px solid #f1f5f9;font-size:13px}
+    .actions{text-align:right}
+    @media (max-width:720px){.grid{grid-template-columns:1fr}.checkbox-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Cadastro de Atividade Coletiva</h1>
+    <p class="lead">Formulário para registrar atividades coletivas — preencha os dados e adicione participantes.</p>
+
+    <form id="form">
+      <div class="grid">
+        <div>
+          <label>Profissional</label>
+          <input type="text" id="profissional" value="Roberta Rodrigues Barbosa" required />
+          <label style="margin-top:8px">CBO</label>
+          <input type="text" id="cbo" value="224140" required />
+        </div>
+
+        <div>
+          <label>Data</label>
+          <input type="date" id="data" required />
+
+          <label style="margin-top:8px">Turno</label>
+          <select id="turno" required>
+            <option value="Manha">Manhã</option>
+            <option value="Tarde">Tarde</option>
+            <option value="Noite">Noite</option>
+          </select>
+        </div>
+
+        <div>
+          <label>CNES (Local de realização)</label>
+          <select id="cnes">
+            <option value="2007576">2007576 - DIONIZIO</option>
+            <option value="2011484">2011484 - NOVO RIO</option>
+            <option value="2921774">2921774 - POLO ACADEMIA DE SAUDE DE CARAIBINHAS</option>
+          </select>
+
+          <label style="margin-top:8px">Nº de Participantes</label>
+          <input type="number" id="num_part" min="0" />
+        </div>
+
+        <div>
+          <label>Atividade</label>
+          <select id="atividade">
+            <option value="05">05 - Atendimento em grupo</option>
+            <option value="06">06 - Avaliação/Procedimento Coletivo</option>
+          </select>
+
+          <label style="margin-top:8px">Práticas em Saúde</label>
+          <select id="praticas">
+            <option value="01">01 - Antropometria</option>
+            <option value="05">05 - Práticas corporais e atividade física</option>
+          </select>
+        </div>
+
+        <div class="full">
+          <label>Público Alvo (marque os aplicáveis)</label>
+          <div class="checkbox-grid" id="publicoAlvo">
+            <label><input type="checkbox" value="01"> 01 - Comunidade em geral</label>
+            <label><input type="checkbox" value="02"> 02 - Criança 0 a 3 anos</label>
+            <label><input type="checkbox" value="03"> 03 - Criança 4 a 5 anos</label>
+            <label><input type="checkbox" value="04"> 04 - Criança 6 a 11 anos</label>
+            <label><input type="checkbox" value="05"> 05 - Adolescente</label>
+            <label><input type="checkbox" value="06"> 06 - Mulher</label>
+            <label><input type="checkbox" value="07"> 07 - Gestante</label>
+            <label><input type="checkbox" value="08"> 08 - Homem</label>
+            <label><input type="checkbox" value="09"> 09 - Familiares</label>
+            <label><input type="checkbox" value="10"> 10 - Pessoa idosa</label>
+            <label><input type="checkbox" value="11"> 11 - Pessoas com doenças crônicas</label>
+            <label><input type="checkbox" value="12"> 12 - Usuário de tabaco</label>
+            <label><input type="checkbox" value="13"> 13 - Usuário de álcool</label>
+            <label><input type="checkbox" value="14"> 14 - Usuário de outras drogas</label>
+            <label><input type="checkbox" value="15"> 15 - Pessoas com sofrimento ou transtorno mental</label>
+            <label><input type="checkbox" value="16"> 16 - Profissional de educação</label>
+            <label><input type="checkbox" value="17"> 17 - Outros</label>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section">
+        <h3 style="margin:0 0 8px">Participantes</h3>
+        <p class="hint">Adicione cada participante com CPF/CNS e demais dados. Você pode exportar os participantes em CSV ao final.</p>
+
+        <div class="row" style="margin-bottom:8px">
+          <button type="button" class="btn small" id="addRow">Adicionar participante</button>
+          <button type="button" class="btn ghost small" id="clearRows">Limpar participantes</button>
+          <div style="flex:1"></div>
+          <div class="actions">
+            <button type="button" class="btn small" id="exportCsv">Exportar CSV</button>
+          </div>
+        </div>
+
+        <table id="participantsTable">
+          <thead>
+            <tr><th>CPF/CNS</th><th>Data de Nasc</th><th>Sexo</th><th>Peso (kg)</th><th>Altura (m)</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="section" style="display:flex;justify-content:space-between;align-items:center">
+        <div class="hint">Preencha todos os campos antes de enviar. Este formulário roda localmente no seu navegador.</div>
+        <div>
+          <button type="submit" class="btn">Salvar / Gerar Arquivo</button>
+        </div>
+      </div>
+    </form>
+
+  </div>
+
+<script>
+  // Helpers
+  const tbody = document.querySelector('#participantsTable tbody');
+  const numPartInput = document.getElementById('num_part');
+
+  function createRow(data={cpf:'',cns:'',dob:'',sexo:'F',peso:'',altura:''}){
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input required class="cell" name="cpf" value="${data.cpf}" placeholder="CPF ou CNS" pattern="[0-9]{11}|[0-9]{15}" title="CPF 11 dígitos ou CNS 15 dígitos"></td>
+      <td><input required type="date" name="dob" value="${data.dob}"></td>
+      <td>
+        <select name="sexo">
+          <option value="F" ${data.sexo==='F'?'selected':''}>F</option>
+          <option value="M" ${data.sexo==='M'?'selected':''}>M</option>
+        </select>
+      </td>
+      <td><input type="number" step="0.1" name="peso" value="${data.peso}" placeholder="kg"></td>
+      <td><input type="number" step="0.01" name="altura" value="${data.altura}" placeholder="m"></td>
+      <td><button type="button" class="btn ghost small remove">Remover</button></td>
+    `;
+    tbody.appendChild(tr);
+    tr.querySelector('.remove').addEventListener('click', ()=>{ tr.remove(); updateNumParticipants(); });
+    updateNumParticipants();
+  }
+
+  document.getElementById('addRow').addEventListener('click', ()=> createRow());
+  document.getElementById('clearRows').addEventListener('click', ()=>{ tbody.innerHTML=''; updateNumParticipants(); });
+
+  function updateNumParticipants(){
+    const count = tbody.querySelectorAll('tr').length;
+    numPartInput.value = count;
+  }
+
+  document.getElementById('exportCsv').addEventListener('click', ()=>{
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    if(!rows.length){ alert('Nenhum participante para exportar.'); return; }
+    const header = ['cpf_cns','data_nasc','sexo','peso_kg','altura_m'];
+    const lines = [header.join(',')];
+    rows.forEach(r=>{
+      const cells = r.querySelectorAll('input,select');
+      const vals = [cells[0].value,cells[1].value,cells[2].value,cells[3].value,cells[4].value];
+      lines.push(vals.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
+    });
+    const blob = new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `participantes_atividade_${(document.getElementById('data').value||'semdata')}.csv`;
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  });
+
+  // form submit -> gerar JSON e baixar
+  document.getElementById('form').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const form = e.target;
+    const publico = Array.from(document.querySelectorAll('#publicoAlvo input[type=checkbox]'))
+      .filter(ch=>ch.checked).map(ch=>ch.value);
+    const participants = Array.from(tbody.querySelectorAll('tr')).map(r=>{
+      const inputs = r.querySelectorAll('input,select');
+      return {
+        cpf_cns: inputs[0].value,
+        data_nasc: inputs[1].value,
+        sexo: inputs[2].value,
+        peso_kg: inputs[3].value,
+        altura_m: inputs[4].value
+      };
+    });
+
+    const payload = {
+      profissional: document.getElementById('profissional').value,
+      cbo: document.getElementById('cbo').value,
+      cnes: document.getElementById('cnes').value,
+      data: document.getElementById('data').value,
+      turno: document.getElementById('turno').value,
+      num_participantes: document.getElementById('num_part').value,
+      atividade: document.getElementById('atividade').value,
+      praticas: document.getElementById('praticas').value,
+      publico_alvo: publico,
+      participantes: participants
+    };
+
+    const blob = new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `atividade_coletiva_${payload.data||'semdata'}.json`;
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  });
+
+  // seed: se quiser, adiciona uma linha inicial
+  createRow();
+</script>
+</body>
+</html>
